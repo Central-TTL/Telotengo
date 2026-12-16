@@ -5,7 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102B49">
+<meta name="description" content="Solicita domicilios, moto taxi, compras y pagos con Telo Tengo.">
 <title>DOMICILIOS TELO TENGO</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f4f7;color:#17202a}
@@ -13,22 +15,24 @@ header{background:#102B49;color:white;text-align:center;padding:25px 15px;border
 header h1{color:#f5c928;font-size:25px;margin:5px}
 .container{max-width:600px;margin:20px auto;padding:0 15px}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.service{background:white;border:2px solid #ddd;border-radius:12px;padding:16px 5px;font-weight:bold;font-size:15px}
+.service{background:white;border:2px solid #ddd;border-radius:12px;padding:16px 5px;font-weight:bold;font-size:15px;cursor:pointer}
 .service.active{border-color:#e5b900;background:#fff8df}
 .emoji{display:block;font-size:27px;margin-bottom:7px}
 .card{background:white;padding:18px;border-radius:14px;margin-top:18px;box-shadow:0 3px 12px #0001}
 h2{font-size:19px}
 h3{font-size:16px;color:#102B49;margin-bottom:15px}
 label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}
-input,textarea{width:100%;padding:13px;border:1px solid #ccd2d9;border-radius:9px;font-size:15px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ccd2d9;border-radius:9px;font-size:15px;background:white}
 textarea{min-height:75px}
 input[type=file]{background:#f8f9fa}
-.send{background:#168b49;color:white;width:100%;padding:16px;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:20px}
-.note{font-size:12px;color:#65717d;line-height:1.5}
+.send{background:#168b49;color:white;width:100%;padding:16px;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
+.note{font-size:12px;color:#65717d;line-height:1.6;background:#f5f7fa;padding:12px;border-radius:9px}
 .section{border-bottom:1px solid #e3e7eb;padding-bottom:18px;margin-bottom:18px}
+.panel[hidden]{display:none}
 footer{text-align:center;padding:25px;color:#65717d;font-size:12px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -43,52 +47,167 @@ footer{text-align:center;padding:25px;color:#65717d;font-size:12px}
 <h2>¿Qué servicio necesitas?</h2>
 
 <div class="services">
-<button type="button" class="service active" data-service="Domicilios">
-<span class="emoji">📦</span>Domicilios</button>
 
-<button type="button" class="service" data-service="Moto taxi">
-<span class="emoji">🏍️</span>Moto taxi</button>
+<button type="button" class="service active" data-service="domicilios">
+<span class="emoji">📦</span>Domicilios
+</button>
 
-<button type="button" class="service" data-service="Pagos de servicios">
-<span class="emoji">🧾</span>Pagos</button>
+<button type="button" class="service" data-service="mototaxi">
+<span class="emoji">🏍️</span>Moto taxi
+</button>
 
-<button type="button" class="service" data-service="Compras y encargos">
-<span class="emoji">🛍️</span>Compras</button>
+<button type="button" class="service" data-service="pagos">
+<span class="emoji">🧾</span>Pagos
+</button>
+
+<button type="button" class="service" data-service="compras">
+<span class="emoji">🛍️</span>Compras
+</button>
+
 </div>
 
 <form id="pedido" class="card">
+
+<!-- DOMICILIOS -->
+
+<div class="panel" id="panel-domicilios">
 
 <div class="section">
 <h3>📤 DATOS DE QUIEN ENVÍA</h3>
 
 <label>Nombre completo *</label>
-<input id="nombre" required placeholder="Nombre de quien solicita">
+<input name="nombre" required placeholder="Nombre de quien solicita">
 
 <label>Número de teléfono *</label>
-<input id="telefono" type="tel" required placeholder="Celular de contacto">
+<input name="telefono" type="tel" required placeholder="Celular de contacto">
 
-<label>Dirección *</label>
-<input id="direccionEnvio" required placeholder="Dirección de recogida">
+<label>Dirección de recogida *</label>
+<input name="direccionEnvio" required placeholder="Dirección donde se recoge">
 
-<label>Nota adicional (opcional)</label>
-<textarea id="nota" placeholder="Información adicional"></textarea>
+<label>Nota adicional</label>
+<textarea name="nota" placeholder="Indicaciones para el conductor"></textarea>
 
 <label>Fotografía (opcional)</label>
-<input id="foto" type="file" accept="image/*">
-<p class="note">Puedes adjuntar una fotografía del producto o requerimiento.</p>
+<input name="foto" type="file" accept="image/*">
+<p class="note">La fotografía es opcional. Si la seleccionas, recuerda adjuntarla manualmente en el chat de WhatsApp.</p>
 </div>
 
 <div class="section">
 <h3>📥 DATOS DE QUIEN RECIBE</h3>
 
 <label>Nombre completo *</label>
-<input id="receptor" required placeholder="Nombre de quien recibe">
+<input name="receptor" required placeholder="Nombre de quien recibe">
 
 <label>Número de teléfono *</label>
-<input id="telefonoReceptor" type="tel" required placeholder="Celular de quien recibe">
+<input name="telefonoReceptor" type="tel" required placeholder="Celular de quien recibe">
 
-<label>Dirección *</label>
-<input id="direccionRecibe" required placeholder="Dirección de entrega">
+<label>Dirección de entrega *</label>
+<input name="direccionRecibe" required placeholder="Dirección de destino">
+</div>
+
+<p class="note">
+<strong>Información del servicio:</strong> Verifica que los datos de recogida y entrega estén correctos. Si deseas conocer el costo antes de confirmar, escribe a Central la palabra <strong>COTIZAR</strong>. Cuando estés de acuerdo con el valor, escribe <strong>CONFIRMAR</strong>. La solicitud solo se realizará después de la confirmación de Central.
+</p>
+
+</div>
+
+<!-- MOTO TAXI -->
+
+<div class="panel" id="panel-mototaxi" hidden>
+
+<div class="section">
+<h3>🏍️ SOLICITUD DE MOTO TAXI</h3>
+
+<label>Nombre completo *</label>
+<input name="motoNombre" required placeholder="Nombre del cliente">
+
+<label>Número de teléfono *</label>
+<input name="motoTelefono" type="tel" required placeholder="Celular de contacto">
+
+<label>Dirección de recogida *</label>
+<input name="motoRecogida" required placeholder="¿Dónde debemos recogerte?">
+
+<label>Dirección de llegada *</label>
+<input name="motoLlegada" required placeholder="¿A dónde deseas que te llevemos?">
+
+</div>
+
+<p class="note">
+<strong>Información del servicio:</strong> Indica correctamente el punto de recogida y el destino. Si deseas conocer el costo del recorrido antes de confirmar, escribe a Central la palabra <strong>COTIZAR</strong>. Cuando estés de acuerdo con el valor, escribe <strong>CONFIRMAR</strong>. La solicitud solo se realizará después de la confirmación de Central.
+</p>
+
+</div>
+
+<!-- COMPRAS -->
+
+<div class="panel" id="panel-compras" hidden>
+
+<div class="section">
+<h3>🛍️ SOLICITUD DE COMPRAS Y ENCARGOS</h3>
+
+<label>Nombre completo *</label>
+<input name="compraNombre" required placeholder="Nombre del cliente">
+
+<label>Número de teléfono *</label>
+<input name="compraTelefono" type="tel" required placeholder="Celular de contacto">
+
+<label>Dirección de entrega *</label>
+<input name="compraDireccion" required placeholder="¿Dónde entregamos tu pedido?">
+
+<label>¿Qué necesitas comprar o encargar? *</label>
+<textarea name="compraDetalle" required placeholder="Describe los productos, cantidades o detalles del encargo"></textarea>
+
+</div>
+
+<p class="note">
+<strong>Información del servicio:</strong> Describe detalladamente lo que necesitas y proporciona una dirección de entrega completa. Si deseas conocer el costo del servicio antes de confirmar, escribe a Central la palabra <strong>COTIZAR</strong>. Cuando estés de acuerdo con el valor, escribe <strong>CONFIRMAR</strong>. Central revisará tu solicitud antes de proceder con la compra.
+</p>
+
+</div>
+
+<!-- PAGOS -->
+
+<div class="panel" id="panel-pagos" hidden>
+
+<div class="section">
+<h3>🧾 SOLICITUD DE PAGO DE SERVICIOS</h3>
+
+<label>Nombre completo *</label>
+<input name="pagoNombre" required placeholder="Nombre del cliente">
+
+<label>Número de teléfono *</label>
+<input name="pagoTelefono" type="tel" required placeholder="Celular de contacto">
+
+<label>Dirección de entrega *</label>
+<input name="pagoDireccion" required placeholder="Dirección del cliente">
+
+<label>¿Qué servicio necesitas pagar? *</label>
+<select name="pagoServicio" required>
+<option value="">Selecciona el servicio</option>
+<option>Agua</option>
+<option>Energía eléctrica</option>
+<option>Gas</option>
+<option>Internet</option>
+<option>Telefonía</option>
+<option>Otro servicio</option>
+</select>
+
+<label>Información adicional</label>
+<textarea name="pagoDetalle" placeholder="Empresa prestadora, referencia u otra información"></textarea>
+
+<label>Fotografía del recibo *</label>
+<input name="pagoFoto" type="file" accept="image/*" required>
+
+<p class="note">
+La fotografía del recibo es obligatoria. Procura que se vean claramente los datos, la referencia y el valor a pagar. Recuerda adjuntarla manualmente en WhatsApp.
+</p>
+
+</div>
+
+<p class="note">
+<strong>Información del servicio:</strong> Central revisará el recibo y verificará la información. Si deseas cotizar el costo del servicio antes de confirmar, escribe <strong>COTIZAR</strong>. Cuando estés de acuerdo con el valor, escribe <strong>CONFIRMAR</strong>. No se realizará ningún pago sin la autorización y confirmación correspondiente.
+</p>
+
 </div>
 
 <button type="submit" class="send">
@@ -96,7 +215,7 @@ footer{text-align:center;padding:25px;color:#65717d;font-size:12px}
 </button>
 
 <p class="note" style="text-align:center">
-Central confirmará la tarifa y los detalles del servicio.
+Tu solicitud será recibida por Central para revisión y confirmación.
 </p>
 
 </form>
@@ -108,45 +227,143 @@ Tu servicio, fácil y rápido.
 </footer>
 
 <script>
-let servicio="Domicilios";
+const formulario = document.getElementById("pedido");
+const botones = document.querySelectorAll(".service");
 
-document.querySelectorAll(".service").forEach(b=>{
+const paneles = {
+domicilios: document.getElementById("panel-domicilios"),
+mototaxi: document.getElementById("panel-mototaxi"),
+compras: document.getElementById("panel-compras"),
+pagos: document.getElementById("panel-pagos")
+};
+
+let servicio = "domicilios";
+
+function cambiarServicio(nuevoServicio){
+
+servicio = nuevoServicio;
+
+botones.forEach(b=>{
+b.classList.toggle("active", b.dataset.service === servicio);
+});
+
+Object.keys(paneles).forEach(nombre=>{
+const panel = paneles[nombre];
+const activo = nombre === servicio;
+
+panel.hidden = !activo;
+
+panel.querySelectorAll("input, textarea, select").forEach(campo=>{
+campo.disabled = !activo;
+});
+});
+
+}
+
+botones.forEach(b=>{
 b.addEventListener("click",()=>{
-document.querySelectorAll(".service").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-servicio=b.dataset.service;
+cambiarServicio(b.dataset.service);
 });
 });
 
-document.getElementById("pedido").addEventListener("submit",e=>{
+cambiarServicio("domicilios");
+
+formulario.addEventListener("submit",e=>{
 e.preventDefault();
 
-const v=id=>document.getElementById(id).value.trim();
-const foto=document.getElementById("foto").files[0];
+const v = nombre => {
+const campo = formulario.elements.namedItem(nombre);
+return campo ? campo.value.trim() : "";
+};
 
-const mensaje=`*NUEVA SOLICITUD - TELO TENGO*
+let mensaje = "";
 
-*SERVICIO:* ${servicio}
+if(servicio === "domicilios"){
+
+const foto = formulario.elements.namedItem("foto").files[0];
+
+mensaje = `*NUEVA SOLICITUD - TELO TENGO*
+
+*SERVICIO: DOMICILIOS*
 
 *QUIEN ENVÍA*
 Nombre: ${v("nombre")}
 Teléfono: ${v("telefono")}
-Dirección: ${v("direccionEnvio")}
-Nota: ${v("nota")||"Sin nota adicional"}
+Dirección de recogida: ${v("direccionEnvio")}
+Nota: ${v("nota") || "Sin nota adicional"}
 
 *QUIEN RECIBE*
 Nombre: ${v("receptor")}
 Teléfono: ${v("telefonoReceptor")}
-Dirección: ${v("direccionRecibe")}
+Dirección de entrega: ${v("direccionRecibe")}
 
-Fotografía: ${foto?"Seleccionada. Pendiente de adjuntar en WhatsApp":"No adjunta"}
+Fotografía: ${foto ? "Seleccionada. Pendiente de adjuntar en WhatsApp" : "No adjunta"}`;
+
+}
+
+if(servicio === "mototaxi"){
+
+mensaje = `*NUEVA SOLICITUD - TELO TENGO*
+
+*SERVICIO: MOTO TAXI*
+
+Nombre: ${v("motoNombre")}
+Teléfono: ${v("motoTelefono")}
+
+*RECORRIDO*
+Dirección de recogida: ${v("motoRecogida")}
+Dirección de llegada: ${v("motoLlegada")}`;
+
+}
+
+if(servicio === "compras"){
+
+mensaje = `*NUEVA SOLICITUD - TELO TENGO*
+
+*SERVICIO: COMPRAS Y ENCARGOS*
+
+Nombre: ${v("compraNombre")}
+Teléfono: ${v("compraTelefono")}
+Dirección de entrega: ${v("compraDireccion")}
+
+*DETALLE DE LA COMPRA*
+${v("compraDetalle")}`;
+
+}
+
+if(servicio === "pagos"){
+
+const foto = formulario.elements.namedItem("pagoFoto").files[0];
+
+mensaje = `*NUEVA SOLICITUD - TELO TENGO*
+
+*SERVICIO: PAGO DE SERVICIOS*
+
+Nombre: ${v("pagoNombre")}
+Teléfono: ${v("pagoTelefono")}
+Dirección: ${v("pagoDireccion")}
+
+Servicio a pagar: ${v("pagoServicio")}
+Información adicional: ${v("pagoDetalle") || "Sin información adicional"}
+
+Fotografía del recibo: ${foto ? "Seleccionada. Pendiente de adjuntar en WhatsApp" : "No adjunta"}`;
+
+}
+
+mensaje += `
+
+*INSTRUCCIÓN:*
+Escribe COTIZAR si deseas conocer el costo antes de confirmar.
+Escribe CONFIRMAR cuando estés de acuerdo con el valor.
 
 *Estado:* Pendiente de revisión de Central.`;
 
-const url="https://wa.me/573026818006?text="+encodeURIComponent(mensaje);
+const url = "https://wa.me/573026818006?text=" + encodeURIComponent(mensaje);
 
-window.location.href=url;
+window.location.href = url;
+
 });
+
 </script>
 
 </body>
