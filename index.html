@@ -6,248 +6,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102B49">
 <title>DOMICILIOS TELO TENGO</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f2f4f7;
- color:#17202a;
-}
-header{
- background:#102B49;
- color:white;
- padding:28px 20px;
- text-align:center;
- border-bottom:6px solid #f5c928;
-}
-header h1{
- color:#f5c928;
- font-size:27px;
- margin:5px;
-}
-header p{margin:8px 0 0;font-size:14px}
-.container{
- max-width:600px;
- margin:22px auto;
- padding:0 15px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f4f7;color:#17202a}
+header{background:#102B49;color:white;text-align:center;padding:25px 15px;border-bottom:5px solid #f5c928}
+header h1{color:#f5c928;font-size:25px;margin:5px}
+.container{max-width:600px;margin:20px auto;padding:0 15px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{background:white;border:2px solid #ddd;border-radius:12px;padding:16px 5px;font-weight:bold;font-size:15px}
+.service.active{border-color:#e5b900;background:#fff8df}
+.emoji{display:block;font-size:27px;margin-bottom:7px}
+.card{background:white;padding:18px;border-radius:14px;margin-top:18px;box-shadow:0 3px 12px #0001}
 h2{font-size:19px}
-.services{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.service{
- background:white;
- border:2px solid #e3e7eb;
- border-radius:13px;
- padding:19px 8px;
- text-align:center;
- cursor:pointer;
- font-weight:bold;
-}
-.service .emoji{
- display:block;
- font-size:29px;
- margin-bottom:8px;
-}
-.service.active{
- border-color:#e5b900;
- background:#fff9df;
-}
-.card{
- background:white;
- padding:20px;
- border-radius:15px;
- margin-top:20px;
- box-shadow:0 3px 12px #0000000c;
-}
-label{
- display:block;
- font-size:14px;
- font-weight:bold;
- margin:14px 0 6px;
-}
-input,select,textarea{
- width:100%;
- padding:13px;
- border:1px solid #ccd2d9;
- border-radius:9px;
- font-size:15px;
- background:white;
-}
-textarea{min-height:85px;resize:vertical}
-button{
- border:0;
- cursor:pointer;
-}
-.send{
- background:#168b49;
- color:white;
- width:100%;
- padding:16px;
- border-radius:10px;
- font-size:16px;
- font-weight:bold;
- margin-top:20px;
-}
-.note{
- color:#66717c;
- font-size:12px;
- line-height:1.5;
-}
-.hidden{display:none}
-footer{
- text-align:center;
- padding:25px;
- color:#65717d;
- font-size:12px;
-}
+h3{font-size:16px;color:#102B49;margin-bottom:15px}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}
+input,textarea{width:100%;padding:13px;border:1px solid #ccd2d9;border-radius:9px;font-size:15px}
+textarea{min-height:75px}
+input[type=file]{background:#f8f9fa}
+.send{background:#168b49;color:white;width:100%;padding:16px;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:20px}
+.note{font-size:12px;color:#65717d;line-height:1.5}
+.section{border-bottom:1px solid #e3e7eb;padding-bottom:18px;margin-bottom:18px}
+footer{text-align:center;padding:25px;color:#65717d;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>DOMICILIOS TELO TENGO</h1>
- <h3>¡Estamos activos!</h3>
- <p>Villa del Rosario · Cúcuta · Los Patios</p>
- <p>Todos tus servicios en un solo lugar</p>
+<h1>DOMICILIOS TELO TENGO</h1>
+<h3 style="color:white">¡Estamos activos!</h3>
+<p>Villa del Rosario · Cúcuta · Los Patios</p>
+<p>Todos tus servicios en un solo lugar</p>
 </header>
 
 <main class="container">
 
- <h2>¿Qué servicio necesitas?</h2>
+<h2>¿Qué servicio necesitas?</h2>
 
- <div class="services">
-  <button class="service active" data-service="Domicilios">
-   <span class="emoji">📦</span>Domicilios
-  </button>
-  <button class="service" data-service="Moto taxi">
-   <span class="emoji">🏍️</span>Moto taxi
-  </button>
-  <button class="service" data-service="Pagos de servicios">
-   <span class="emoji">🧾</span>Pagos
-  </button>
-  <button class="service" data-service="Compras y encargos">
-   <span class="emoji">🛍️</span>Compras
-  </button>
- </div>
+<div class="services">
+<button type="button" class="service active" data-service="Domicilios">
+<span class="emoji">📦</span>Domicilios</button>
 
- <form id="pedido" class="card">
+<button type="button" class="service" data-service="Moto taxi">
+<span class="emoji">🏍️</span>Moto taxi</button>
 
-  <h2>Datos de tu solicitud</h2>
+<button type="button" class="service" data-service="Pagos de servicios">
+<span class="emoji">🧾</span>Pagos</button>
 
-  <label>Nombre completo *</label>
-  <input id="nombre" required placeholder="Tu nombre">
+<button type="button" class="service" data-service="Compras y encargos">
+<span class="emoji">🛍️</span>Compras</button>
+</div>
 
-  <label>Teléfono *</label>
-  <input id="telefono" type="tel" required placeholder="Tu número de contacto">
+<form id="pedido" class="card">
 
-  <label>Ciudad *</label>
-  <select id="ciudad" required>
-   <option value="">Seleccionar ciudad</option>
-   <option>Villa del Rosario</option>
-   <option>Cúcuta</option>
-   <option>Los Patios</option>
-   <option>Otra ciudad</option>
-  </select>
+<div class="section">
+<h3>📤 DATOS DE QUIEN ENVÍA</h3>
 
-  <label>Dirección de recogida *</label>
-  <input id="origen" required placeholder="Dirección de recogida">
+<label>Nombre completo *</label>
+<input id="nombre" required placeholder="Nombre de quien solicita">
 
-  <label>Dirección de entrega *</label>
-  <input id="destino" required placeholder="Dirección de entrega">
+<label>Número de teléfono *</label>
+<input id="telefono" type="tel" required placeholder="Celular de contacto">
 
-  <label>¿Qué necesitas?</label>
-  <textarea id="detalle" placeholder="Describe tu solicitud"></textarea>
+<label>Dirección *</label>
+<input id="direccionEnvio" required placeholder="Dirección de recogida">
 
-  <label>Fotografía (opcional)</label>
-  <input id="foto" type="file" accept="image/*">
-  <p class="note">Si adjuntas una fotografía, podrás enviarla también desde WhatsApp al abrir la conversación.</p>
+<label>Nota adicional (opcional)</label>
+<textarea id="nota" placeholder="Información adicional"></textarea>
 
-  <label>Observaciones adicionales</label>
-  <textarea id="observaciones" placeholder="Información adicional"></textarea>
+<label>Fotografía (opcional)</label>
+<input id="foto" type="file" accept="image/*">
+<p class="note">Puedes adjuntar una fotografía del producto o requerimiento.</p>
+</div>
 
-  <div class="card" style="background:#fff8df">
-   <strong>Información sobre tarifas</strong>
-   <p class="note">
-    Corto: $4.000 · Normal: $5.000 a $6.000 ·
-    Largo en las afueras de Villa del Rosario: $9.000.
-    Los servicios extra largos requieren cotización de Central.
-   </p>
-   <p class="note">
-    El valor definitivo se confirmará según la ruta y la zona.
-   </p>
-  </div>
+<div class="section">
+<h3>📥 DATOS DE QUIEN RECIBE</h3>
 
-  <button type="submit" class="send">
-   🟢 ENVIAR SOLICITUD POR WHATSAPP
-  </button>
+<label>Nombre completo *</label>
+<input id="receptor" required placeholder="Nombre de quien recibe">
 
-  <p class="note" style="text-align:center">
-   Central confirmará tu solicitud y el valor del servicio.
-  </p>
+<label>Número de teléfono *</label>
+<input id="telefonoReceptor" type="tel" required placeholder="Celular de quien recibe">
 
- </form>
+<label>Dirección *</label>
+<input id="direccionRecibe" required placeholder="Dirección de entrega">
+</div>
 
+<button type="submit" class="send">
+🟢 ENVIAR SOLICITUD POR WHATSAPP
+</button>
+
+<p class="note" style="text-align:center">
+Central confirmará la tarifa y los detalles del servicio.
+</p>
+
+</form>
 </main>
 
 <footer>
- DOMICILIOS TELO TENGO<br>
- Tu servicio, fácil y rápido.
+DOMICILIOS TELO TENGO<br>
+Tu servicio, fácil y rápido.
 </footer>
 
 <script>
-let servicio = "Domicilios";
+let servicio="Domicilios";
 
 document.querySelectorAll(".service").forEach(b=>{
- b.addEventListener("click",()=>{
-  document.querySelectorAll(".service").forEach(x=>
-   x.classList.remove("active")
-  );
-  b.classList.add("active");
-  servicio=b.dataset.service;
- });
+b.addEventListener("click",()=>{
+document.querySelectorAll(".service").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+servicio=b.dataset.service;
+});
 });
 
-document.getElementById("pedido").addEventListener("submit",function(e){
- e.preventDefault();
+document.getElementById("pedido").addEventListener("submit",e=>{
+e.preventDefault();
 
- const nombre=document.getElementById("nombre").value.trim();
- const telefono=document.getElementById("telefono").value.trim();
- const ciudad=document.getElementById("ciudad").value;
- const origen=document.getElementById("origen").value.trim();
- const destino=document.getElementById("destino").value.trim();
- const detalle=document.getElementById("detalle").value.trim();
- const observaciones=document.getElementById("observaciones").value.trim();
- const foto=document.getElementById("foto").files[0];
+const v=id=>document.getElementById(id).value.trim();
+const foto=document.getElementById("foto").files[0];
 
- let mensaje =
-`*NUEVA SOLICITUD - TELO TENGO*
+const mensaje=`*NUEVA SOLICITUD - TELO TENGO*
 
-*Servicio:* ${servicio}
-*Cliente:* ${nombre}
-*Teléfono:* ${telefono}
-*Ciudad:* ${ciudad}
+*SERVICIO:* ${servicio}
 
-*Recogida:* ${origen}
-*Entrega:* ${destino}
+*QUIEN ENVÍA*
+Nombre: ${v("nombre")}
+Teléfono: ${v("telefono")}
+Dirección: ${v("direccionEnvio")}
+Nota: ${v("nota")||"Sin nota adicional"}
 
-*Requerimiento:* ${detalle}
-*Observaciones:* ${observaciones}
+*QUIEN RECIBE*
+Nombre: ${v("receptor")}
+Teléfono: ${v("telefonoReceptor")}
+Dirección: ${v("direccionRecibe")}
 
-*Tarifa:* Pendiente de validación de ruta y zona.
-*Estado:* Solicitud recibida para revisión de Central.`;
+Fotografía: ${foto?"Seleccionada. Pendiente de adjuntar en WhatsApp":"No adjunta"}
 
- if(foto){
-  mensaje += "\n\nEl cliente tiene una fotografía seleccionada. Solicitar su envío por WhatsApp.";
- }
+*Estado:* Pendiente de revisión de Central.`;
 
- const url="https://wa.me/573026818006?text="+encodeURIComponent(mensaje);
- window.open(url,"_blank");
+const url="https://wa.me/573026818006?text="+encodeURIComponent(mensaje);
+
+window.location.href=url;
 });
 </script>
 
