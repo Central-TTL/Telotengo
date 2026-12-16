@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102B49">
+<title>DOMICILIOS TELO TENGO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f4f7;
+ color:#17202a;
+}
+header{
+ background:#102B49;
+ color:white;
+ padding:28px 20px;
+ text-align:center;
+ border-bottom:6px solid #f5c928;
+}
+header h1{
+ color:#f5c928;
+ font-size:27px;
+ margin:5px;
+}
+header p{margin:8px 0 0;font-size:14px}
+.container{
+ max-width:600px;
+ margin:22px auto;
+ padding:0 15px;
+}
+h2{font-size:19px}
+.services{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.service{
+ background:white;
+ border:2px solid #e3e7eb;
+ border-radius:13px;
+ padding:19px 8px;
+ text-align:center;
+ cursor:pointer;
+ font-weight:bold;
+}
+.service .emoji{
+ display:block;
+ font-size:29px;
+ margin-bottom:8px;
+}
+.service.active{
+ border-color:#e5b900;
+ background:#fff9df;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ margin-top:20px;
+ box-shadow:0 3px 12px #0000000c;
+}
+label{
+ display:block;
+ font-size:14px;
+ font-weight:bold;
+ margin:14px 0 6px;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccd2d9;
+ border-radius:9px;
+ font-size:15px;
+ background:white;
+}
+textarea{min-height:85px;resize:vertical}
+button{
+ border:0;
+ cursor:pointer;
+}
+.send{
+ background:#168b49;
+ color:white;
+ width:100%;
+ padding:16px;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:20px;
+}
+.note{
+ color:#66717c;
+ font-size:12px;
+ line-height:1.5;
+}
+.hidden{display:none}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#65717d;
+ font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>DOMICILIOS TELO TENGO</h1>
+ <h3>¡Estamos activos!</h3>
+ <p>Villa del Rosario · Cúcuta · Los Patios</p>
+ <p>Todos tus servicios en un solo lugar</p>
+</header>
+
+<main class="container">
+
+ <h2>¿Qué servicio necesitas?</h2>
+
+ <div class="services">
+  <button class="service active" data-service="Domicilios">
+   <span class="emoji">📦</span>Domicilios
+  </button>
+  <button class="service" data-service="Moto taxi">
+   <span class="emoji">🏍️</span>Moto taxi
+  </button>
+  <button class="service" data-service="Pagos de servicios">
+   <span class="emoji">🧾</span>Pagos
+  </button>
+  <button class="service" data-service="Compras y encargos">
+   <span class="emoji">🛍️</span>Compras
+  </button>
+ </div>
+
+ <form id="pedido" class="card">
+
+  <h2>Datos de tu solicitud</h2>
+
+  <label>Nombre completo *</label>
+  <input id="nombre" required placeholder="Tu nombre">
+
+  <label>Teléfono *</label>
+  <input id="telefono" type="tel" required placeholder="Tu número de contacto">
+
+  <label>Ciudad *</label>
+  <select id="ciudad" required>
+   <option value="">Seleccionar ciudad</option>
+   <option>Villa del Rosario</option>
+   <option>Cúcuta</option>
+   <option>Los Patios</option>
+   <option>Otra ciudad</option>
+  </select>
+
+  <label>Dirección de recogida *</label>
+  <input id="origen" required placeholder="Dirección de recogida">
+
+  <label>Dirección de entrega *</label>
+  <input id="destino" required placeholder="Dirección de entrega">
+
+  <label>¿Qué necesitas?</label>
+  <textarea id="detalle" placeholder="Describe tu solicitud"></textarea>
+
+  <label>Fotografía (opcional)</label>
+  <input id="foto" type="file" accept="image/*">
+  <p class="note">Si adjuntas una fotografía, podrás enviarla también desde WhatsApp al abrir la conversación.</p>
+
+  <label>Observaciones adicionales</label>
+  <textarea id="observaciones" placeholder="Información adicional"></textarea>
+
+  <div class="card" style="background:#fff8df">
+   <strong>Información sobre tarifas</strong>
+   <p class="note">
+    Corto: $4.000 · Normal: $5.000 a $6.000 ·
+    Largo en las afueras de Villa del Rosario: $9.000.
+    Los servicios extra largos requieren cotización de Central.
+   </p>
+   <p class="note">
+    El valor definitivo se confirmará según la ruta y la zona.
+   </p>
+  </div>
+
+  <button type="submit" class="send">
+   🟢 ENVIAR SOLICITUD POR WHATSAPP
+  </button>
+
+  <p class="note" style="text-align:center">
+   Central confirmará tu solicitud y el valor del servicio.
+  </p>
+
+ </form>
+
+</main>
+
+<footer>
+ DOMICILIOS TELO TENGO<br>
+ Tu servicio, fácil y rápido.
+</footer>
+
+<script>
+let servicio = "Domicilios";
+
+document.querySelectorAll(".service").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll(".service").forEach(x=>
+   x.classList.remove("active")
+  );
+  b.classList.add("active");
+  servicio=b.dataset.service;
+ });
+});
+
+document.getElementById("pedido").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const nombre=document.getElementById("nombre").value.trim();
+ const telefono=document.getElementById("telefono").value.trim();
+ const ciudad=document.getElementById("ciudad").value;
+ const origen=document.getElementById("origen").value.trim();
+ const destino=document.getElementById("destino").value.trim();
+ const detalle=document.getElementById("detalle").value.trim();
+ const observaciones=document.getElementById("observaciones").value.trim();
+ const foto=document.getElementById("foto").files[0];
+
+ let mensaje =
+`*NUEVA SOLICITUD - TELO TENGO*
+
+*Servicio:* ${servicio}
+*Cliente:* ${nombre}
+*Teléfono:* ${telefono}
+*Ciudad:* ${ciudad}
+
+*Recogida:* ${origen}
+*Entrega:* ${destino}
+
+*Requerimiento:* ${detalle}
+*Observaciones:* ${observaciones}
+
+*Tarifa:* Pendiente de validación de ruta y zona.
+*Estado:* Solicitud recibida para revisión de Central.`;
+
+ if(foto){
+  mensaje += "\n\nEl cliente tiene una fotografía seleccionada. Solicitar su envío por WhatsApp.";
+ }
+
+ const url="https://wa.me/573026818006?text="+encodeURIComponent(mensaje);
+ window.open(url,"_blank");
+});
+</script>
+
+</body>
+</html>
